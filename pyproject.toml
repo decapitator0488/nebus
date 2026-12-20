@@ -1,0 +1,107 @@
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+extend-exclude = ["alembic/versions", "*_pb2.py", "*_pb2.pyi"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+# Source roots first: local packages are nested (e.g. payments/payments).
+pythonpath = ["payments", "common_model", "common_tools", "."]
+
+[tool.pyright]
+include = ["common_model", "common_tools", "payments", "services", "scripts"]
+pythonVersion = "3.13"
+typeCheckingMode = "basic"
+
+[tool.importlinter]
+root_packages = ["common_model", "common_tools", "payments", "services", "scripts"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Payments layers: infrastructure -> application -> domain"
+type = "layers"
+layers = ["payments.infrastructure", "payments.application", "payments.domain"]
+
+[[tool.importlinter.contracts]]
+name = "Domain depends only on stdlib and common_model.enums"
+type = "forbidden"
+source_modules = ["payments.domain"]
+forbidden_modules = [
+    "payments.application",
+    "payments.infrastructure",
+    "services",
+    "scripts",
+    "common_tools",
+    "common_model.events",
+    "common_model.webhooks",
+    "common_model.proto",
+    "pydantic",
+    "pydantic_settings",
+    "sqlalchemy",
+    "fastapi",
+    "starlette",
+    "faststream",
+    "httpx",
+]
+
+[[tool.importlinter.contracts]]
+name = "Application depends only on domain, its ports and contracts"
+type = "forbidden"
+source_modules = ["payments.application"]
+forbidden_modules = [
+    "payments.infrastructure",
+    "services",
+    "scripts",
+    "common_tools",
+    "sqlalchemy",
+    "fastapi",
+    "starlette",
+    "faststream",
+    "httpx",
+]
+
+[[tool.importlinter.contracts]]
+name = "common_model is independent of other project packages and frameworks"
+type = "forbidden"
+source_modules = ["common_model"]
+forbidden_modules = [
+    "payments",
+    "services",
+    "scripts",
+    "common_tools",
+    "sqlalchemy",
+    "fastapi",
+    "starlette",
+    "faststream",
+    "httpx",
+]
+
+[[tool.importlinter.contracts]]
+name = "common_tools is reusable infrastructure without business packages"
+type = "forbidden"
+source_modules = ["common_tools"]
+forbidden_modules = ["payments", "services", "scripts", "common_model"]
+
+[[tool.importlinter.contracts]]
+name = "Delivery adapters do not use persistence or SQLAlchemy"
+type = "forbidden"
+source_modules = [
+    "services.api.routers",
+    "services.api.schemas",
+    "services.api.errors",
+    "services.api.dependencies",
+    "services.api.middleware",
+    "services.consumer.handler",
+    "services.consumer.config",
+    "services.relay.config",
+]
+forbidden_modules = [
+    "sqlalchemy",
+    "payments.infrastructure",
+]

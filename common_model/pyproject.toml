@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "common-model"
+version = "0.1.0"
+description = "Shared contracts: enums, Pydantic events and protobuf messages."
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.7,<3",
+    "protobuf>=7.35.1,<8",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["common_model*"]

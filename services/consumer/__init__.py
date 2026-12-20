@@ -1,0 +1,1 @@
+"""Payments event consumer service."""

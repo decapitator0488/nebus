@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package nebus.payments.v1;
+
+import "google/protobuf/timestamp.proto";
+
+message PaymentCreatedEvent {
+  string event_id = 1;
+  string payment_id = 2;
+  google.protobuf.Timestamp occurred_at = 3;
+}

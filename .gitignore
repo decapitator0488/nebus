@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Generated protobuf code and type stubs (built by scripts/generate_proto.py / Docker)
+*_pb2.py
+*_pb2.pyi
+
+# Local configuration and secrets
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
